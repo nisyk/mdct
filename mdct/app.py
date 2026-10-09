@@ -18,9 +18,14 @@ from textual import on
 
 from textual_image.widget import Image
 
-from mpris import MprisClient
+from importlib.metadata import version, PackageNotFoundError
+from .mpris import MprisClient
 
-__version__ = "0.2.0"
+try:
+    __version__ = version("mdct")
+except PackageNotFoundError:
+    __version__ = "dev"
+
 CONFIG_DIR = Path.home() / ".config" / "mdct"
 CONFIG_FILE = CONFIG_DIR / "theme.yaml"
 CONFIG_DIR.mkdir(parents=True, exist_ok=True)
@@ -69,7 +74,7 @@ class ThemeConfig:
             with open(self.config_file, "w", encoding="utf-8") as f:
                 yaml.dump(self.data, f, default_flow_style=False, sort_keys=False, allow_unicode=True)
         except IOError:
-            pass
+            logging.error(f"IOError")
 
     def get_active_theme(self) -> str | None:
         return self.data.get("active_theme")
@@ -205,7 +210,7 @@ class MDCT(App):
         margin-left: 1;
         color: $text-muted;
     }
-    
+
     #volume-display:hover {
         color: $text;
     }
@@ -227,7 +232,7 @@ class MDCT(App):
         height: auto;
 
     }
-    
+
     #album_art.no-art {
         min-height: 14;
         border: round gray 50%;
@@ -266,7 +271,7 @@ class MDCT(App):
     #track-progress {
         opacity: 50%
     }
-    
+
 
     /* ---- wide layout ---- */
     #wide-root {
@@ -530,14 +535,16 @@ class MDCT(App):
 
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(prog="mdct", description=f"TUI Media Control {__version__}")
     parser.add_argument("-f", "--full", action="store_true", help="show full screen")
     parser.add_argument("-w", "--wide", action="store_true", help="side by side interface")
     parser.add_argument("-v", "--version", action="version", version=f"%(prog)s {__version__}")
-
     args = parser.parse_args()
-
 
     app = MDCT(fullscreen=args.full, wide=args.wide)
     app.run(inline=not (args.full or args.wide))
+
+
+if __name__ == "__main__":
+    main()
