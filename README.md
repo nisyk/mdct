@@ -106,11 +106,10 @@ mdct
 | -v    | --version | output version information                         |
 | -h    | --help    | display this help and exit                         |
 
-<<<<<<< HEAD
+
 > Note: You need a terminal with TGP (Terminal Graphics Protocol) for Kitty/Sixel protocol support to make album art visible, Kitty TGP protocol is recommended (kitty). For more information, please check https://github.com/lnqs/textual-image and [Terminal Support](docs/terminal_support.md)
-=======
+
 > Note: You need a terminal with TGP (Terminal Graphics Protocol) for Kitty/Sixel protocol support to make album art visible, TGP protocol is recommended (kitty, Konsole). For more information, please check https://github.com/lnqs/textual-image.
->>>>>>> 8464187 (change to pipx)
 
 ## Keybindings
 
@@ -125,10 +124,7 @@ mdct
 | q       | Quit application  |
 | SHIFT+p | Textual menu      |
 
-<<<<<<< HEAD
-=======
 Scrolling the mouse wheel over the volume indicator changes the volume by 5%.
 
->>>>>>> 8464187 (change to pipx)
 --- 
 Made by curious by **NISY**
